@@ -1,0 +1,32 @@
+name: Bug report
+description: Something was removed that should not be, or a duplicate was not removed
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest stylesheet(s) and PostCSS / bundler config that show it. A repository link is even better.
+      render: css
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of the check
+      description: Run `npx tailwind-reference-dedupe-check <build-dir>` and paste the result.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: plugin 0.1.0, tailwindcss 4.3.5, Next.js 16.5 (Turbopack), Node 24
+    validations:
+      required: true
