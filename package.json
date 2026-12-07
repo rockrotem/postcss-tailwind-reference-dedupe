@@ -1,0 +1,68 @@
+{
+  "name": "postcss-tailwind-reference-dedupe",
+  "version": "0.1.0",
+  "description": "Remove the @property --tw-* rules and @layer properties fallback that Tailwind CSS v4 repeats in every @reference + @apply stylesheet, plus a build-output check that proves it is safe.",
+  "keywords": [
+    "postcss",
+    "postcss-plugin",
+    "tailwindcss",
+    "tailwind",
+    "tailwindcss-v4",
+    "@reference",
+    "@apply",
+    "@property",
+    "css",
+    "dedupe",
+    "bundle-size",
+    "nextjs",
+    "vite"
+  ],
+  "homepage": "https://github.com/rockrotem/postcss-tailwind-reference-dedupe#readme",
+  "bugs": "https://github.com/rockrotem/postcss-tailwind-reference-dedupe/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rockrotem/postcss-tailwind-reference-dedupe.git"
+  },
+  "license": "MIT",
+  "author": "Rotem Bloom",
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.cjs"
+    },
+    "./check": {
+      "types": "./check.d.mts",
+      "default": "./check.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tailwind-reference-dedupe-check": "bin/cli.mjs"
+  },
+  "files": [
+    "index.cjs",
+    "index.d.ts",
+    "check.mjs",
+    "check.d.mts",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "peerDependencies": {
+    "postcss": "^8.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  },
+  "sideEffects": false
+}
