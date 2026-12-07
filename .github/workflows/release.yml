@@ -1,0 +1,44 @@
+# Publishes to npm when a version tag (v1.2.3) is pushed, using npm trusted
+# publishing (OIDC): no npm token is stored in this repo. npm adds a provenance
+# statement that links the release to this workflow run and commit.
+#
+# One-time setup on npmjs.com, after the first manual publish:
+#   package settings -> Trusted publisher -> GitHub Actions
+#   owner: rockrotem, repository: postcss-tailwind-reference-dedupe,
+#   workflow: release.yml, environment: npm
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write # create the GitHub Release
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: npm with trusted publishing support
+        run: npm install -g npm@^11.5.1
+      - name: Tag matches package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --access public
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes --verify-tag

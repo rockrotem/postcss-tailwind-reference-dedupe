@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/rockrotem/postcss-tailwind-reference-dedupe/discussions
+    about: Ask how to set it up or whether it fits your project.
+  - name: Security report
+    url: https://github.com/rockrotem/postcss-tailwind-reference-dedupe/security/advisories/new
+    about: Report a vulnerability privately.

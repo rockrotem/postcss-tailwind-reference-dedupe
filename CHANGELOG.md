@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Tests now run on Node.js 20.
+
 ## 0.1.0
 
 - First release: the PostCSS plugin (`prefix`, `removeLayer`, `isReferenceSheet`, `onStrip`) and the
