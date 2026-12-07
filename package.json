@@ -52,7 +52,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test 'test/*.test.mjs'"
+    "test": "node --test test/check.test.mjs test/plugin.test.mjs test/vite.test.mjs"
   },
   "peerDependencies": {
     "postcss": "^8.4.0"
